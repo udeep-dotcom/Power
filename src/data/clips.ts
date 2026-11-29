@@ -11,12 +11,16 @@ import { UI, type T } from './i18n.ts';
 import { GAME_META } from './journey.ts';
 import { NUMBERS } from './numbers.ts';
 import { BLEND_WORDS, EN_LETTERS, MINIMAL_PAIRS } from './phonics.ts';
+import { NE_PRON } from './pronunciation.ts';
 import { STORIES } from './stories.ts';
 import { ALL_WORDS } from './words.ts';
 
 export type ClipVoice = 'ne' | 'en';
 export type ClipGroup = 'habre' | 'letters' | 'en-sounds' | 'words' | 'numbers' | 'stories' | 'sounds-ne' | 'en-words' | 'habre-en' | 'barakhari';
 export interface Clip { id: string; text: string; note: string; voice: ClipVoice; group: ClipGroup; priority: 1 | 2 | 3 }
+
+/** The letter a clip is about (for the pronunciation guide in the studio), if any. */
+export const clipLetter = (id: string): string | undefined => /^(?:letter|chant|word)-(.+)$/.exec(id)?.[1];
 
 /** Studio tabs, in the order that helps children most per minute recorded. */
 export const CLIP_GROUPS: { id: ClipGroup; title: T; voice: ClipVoice }[] = [
@@ -73,7 +77,8 @@ function build(): Clip[] {
   // Priority 1 — what children hear most
   for (const l of HABRE_LINES) add({ id: l.id, text: l.t.ne, note: `Habre, warm and playful. (${l.t.en})`, voice: 'ne', group: 'habre', priority: 1 });
   for (const l of LETTERS) {
-    add({ id: `letter-${l.id}`, text: l.say ?? l.char, note: `Letter name only (${l.roman}). Clear, slightly slow.`, voice: 'ne', group: 'letters', priority: 1 });
+    const pr = NE_PRON[l.id];
+    add({ id: `letter-${l.id}`, text: l.say ?? l.char, note: `Letter name only (${l.roman}, /${pr?.ipa ?? ''}/). ${pr?.tip.en ?? ''} Clear, slightly slow.`, voice: 'ne', group: 'letters', priority: 1 });
     add({ id: `word-${l.id}`, text: l.word, note: `Example word (${l.wordRoman} = ${l.meaning}).`, voice: 'ne', group: 'letters', priority: 1 });
     add({ id: `chant-${l.id}`, text: letterChant(l), note: `Chart chant: "${l.roman}, ${l.wordRoman}-ko ${l.roman}". Warm, playful.`, voice: 'ne', group: 'letters', priority: 1 });
   }

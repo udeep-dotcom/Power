@@ -11,6 +11,7 @@ import { KIND_LABEL, STORIES } from '../src/data/stories.ts';
 import { DECKS, PROVINCES, QUIZ } from '../src/data/nepal.ts';
 import { BLEND_WORDS, COLUMN_FEATURES, EN_LETTERS, EXTRA_HOW, MINIMAL_PAIRS, ONLY_IN, SAME_SOUND_NOTES, TEXTBOOK_PLACE, VARGAS, soundInfo } from '../src/data/phonics.ts';
 import { LETTER_BY_ID } from '../src/data/alphabet.ts';
+import { NE_PRON } from '../src/data/pronunciation.ts';
 
 const L: string[] = [];
 L.push('# Content review checklist', '');
@@ -133,5 +134,10 @@ L.push('');
 L.push('### 10f. "Only in one language" cards', '');
 for (const o of ONLY_IN) L.push(`- ☐ **${o.lang === 'en' ? 'Only English' : 'Only Nepali'}: ${o.sounds}** — ${o.note.ne} — ${o.note.en}`);
 L.push('');
+L.push('## 11. How each letter is to be SAID (guide for the voice artist)', '');
+L.push('**Reviewer:** a Nepali teacher. The Voice Studio shows this on every letter line, so a mistake here becomes a mistake in the recording. Check the IPA and the direction.', '');
+L.push('| ✓ | Letter | Roman | IPA | Direction (ne) | Direction (en) |', '|---|---|---|---|---|---|');
+for (const l of LETTERS) { const p = NE_PRON[l.id]; L.push(`| ☐ | **${l.char}** | ${l.roman} | /${p.ipa}/ | ${p.tip.ne} | ${p.tip.en} |`); }
+L.push('', '⚠ च छ ज झ are given as "ts / dz" (how most Nepali speakers say them today, per the Journal of the IPA description of Nepali); school recitation may be closer to English "ch / j". Decide which the voice artist should use for the letter names.', '');
 writeFileSync(new URL('../docs/CONTENT_REVIEW.md', import.meta.url), L.join('\n'));
 console.log('docs/CONTENT_REVIEW.md written');

@@ -1,3 +1,4 @@
+/// <reference types="node" />
 // v0.4 phonics & pronunciation: every new screen renders, every game can be finished by a
 // "perfect child", and the mic practice really records and plays back (Chromium's fake mic).
 import { expect, test, type Page } from '@playwright/test';
@@ -222,4 +223,52 @@ test('Voice Studio: a grown-up records a line, it is kept on the device, and it 
   expect(zip.startsWith('PK')).toBe(true);
   expect(zip).toContain('ui-hello.wav');
   expect(zip).toContain('manifest.json');
+});
+
+test('Voice Studio session: pronunciation guide, Space to record, and loading a voice artist\'s zip', async ({ page }) => {
+  await boot(page);
+  await go(page, '/parents');
+  const q = await page.locator('.gate p b').textContent();
+  const W = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+  const [a, b] = q!.split('×').map((w) => W.indexOf(w.trim()));
+  await page.locator('.gate-opts .btn', { hasText: new RegExp(`^${a * b}$`) }).click();
+  await page.locator('.studio-entry .btn').click();
+  // letters tab: every line shows how to say it
+  await page.locator('.studio-tab', { hasText: 'Letters' }).or(page.locator('.studio-tab', { hasText: 'अक्षर' })).first().click();
+  await expect(page.locator('.studio-card')).toHaveAttribute('data-clip', 'letter-a');
+  await expect(page.locator('.studio-pron .sp-ipa')).toHaveText('/ʌ/');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('.studio-card')).toHaveAttribute('data-clip', 'chant-a');
+  // Space records and stops (fake mic); a clean take would auto-advance, the fake beep is "too loud"
+  await page.keyboard.press('Space');
+  await expect(page.locator('.rec-btn.rec')).toBeVisible({ timeout: 5000 });
+  await page.waitForTimeout(1500);
+  await page.keyboard.press('Space');
+  await expect(page.locator('.studio-row.done')).toHaveCount(1, { timeout: 10000 });
+  // load a voice artist's zip (another tool's format: deflated, in a folder, plus junk)
+  const zip = await page.evaluate(async () => {
+    const enc = new TextEncoder();
+    const wav = new Uint8Array(1044); wav.set(enc.encode('RIFF'), 0);
+    // build a stored zip by hand with two known ids and one unknown
+    const files = [{ name: 'session/letter-ka.wav', data: wav }, { name: 'session/en-s-t.wav', data: wav }, { name: 'notes/readme.txt', data: enc.encode('hi') }, { name: 'session/oops-unknown.wav', data: wav }];
+    const crcT = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+    const crc = (d: Uint8Array) => { let c = 0xffffffff; for (const x of d) c = crcT[(c ^ x) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+    const parts: number[] = [], cen: number[] = [];
+    const u16 = (a: number[], v: number) => a.push(v & 255, (v >>> 8) & 255);
+    const u32 = (a: number[], v: number) => a.push(v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255);
+    for (const f of files) {
+      const nm = enc.encode(f.name), off = parts.length, c = crc(f.data);
+      u32(parts, 0x04034b50); u16(parts, 20); u16(parts, 0); u16(parts, 0); u16(parts, 0); u16(parts, 0); u32(parts, c); u32(parts, f.data.length); u32(parts, f.data.length); u16(parts, nm.length); u16(parts, 0);
+      parts.push(...nm, ...f.data);
+      u32(cen, 0x02014b50); u16(cen, 20); u16(cen, 20); u16(cen, 0); u16(cen, 0); u16(cen, 0); u16(cen, 0); u32(cen, c); u32(cen, f.data.length); u32(cen, f.data.length); u16(cen, nm.length); u16(cen, 0); u16(cen, 0); u16(cen, 0); u16(cen, 0); u32(cen, 0); u32(cen, off);
+      cen.push(...nm);
+    }
+    const end: number[] = []; u32(end, 0x06054b50); u16(end, 0); u16(end, 0); u16(end, files.length); u16(end, files.length); u32(end, cen.length); u32(end, parts.length); u16(end, 0);
+    return [...parts, ...cen, ...end];
+  });
+  await page.locator('.studio-foot input[type=file]').setInputFiles({ name: 'artist.zip', mimeType: 'application/zip', buffer: Buffer.from(zip) });
+  await expect(page.locator('.studio-msg')).toContainText(/2/);
+  // letter-ka is now recorded: Letters tab shows it done, and the app will play it
+  await expect(page.locator('.studio-row.done')).toHaveCount(2); // chant-a (recorded above) + letter-ka
 });

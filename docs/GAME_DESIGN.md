@@ -158,6 +158,13 @@ device with no voice they got nothing at all.
 - **English instructions could reduce Nepali exposure.** That's why the content never switches, and
   why abroad the suggestion is *both* rather than English. Watch whether children in "English" mode
   still pick up the letters.
+- **v0.5.1 — "the voice is like a robot; we need somebody to speak every letter."** Agreed: the
+  answer is a person, not better code. The app is now ready for one: it's hosted on GitHub Pages (so
+  anyone can open the Voice Studio with a working mic), each letter line shows how it must be said
+  (IPA plus a direction, `src/data/pronunciation.ts`, for a teacher to check in CONTENT_REVIEW §11),
+  sessions run from the keyboard and move on by themselves, a voice artist's zip loads on any device,
+  and `docs/VOICE_CASTING.md` says exactly whom to hire and how. Until then the app uses the most
+  natural voice each device offers.
 - **Locking games is a trade-off.** A family that never records sees 🎙️ on three games. That's
   better than teaching "tuh" for /t/, and the lock tells the grown-up exactly how to fix it.
 
@@ -426,6 +433,7 @@ android/       Capacitor project (bundles dist/ — fully offline)
 | 0.3 | Under-6 focus (§0c): age levels, Nepali-first bilingual mode, शब्द (48 words), अङ्क (१–१०), कथा (6 stories), खेल (4 instruments, 4 colouring pages), music, play-time limit, new home |
 | 0.4 | Phonics and pronunciation (§0d): मुखको नक्सा, ए बी सी (26 letters), blending, minimal pairs, sound hunt, sound friends, record-and-compare mic, slow speech; ि/ी listening fix |
 | **0.5 (this build)** | Real voices (Voice Studio, export/import, 897-line catalogue), no wrong phonics sounds, "Habre speaks" language choice, demonstrating hand, grown-up text folded away (§0e) |
+| 0.5.1 | GitHub Pages hosting, pronunciation guide for every letter, studio session tools (keyboard, auto-advance, review, import), voice casting brief, natural-voice choice |
 | 0.6 — Phonics II | English digraphs (sh ch th ng ai ee oa…), Nepali conjunct sounds (क्ष त्र ज्ञ), 3-syllable blends, recorded English and Nepali phonics clips |
 | "Premium pass" (any time) | Recorded voice, custom illustrations, stroke-order animation, music, play-test fixes. *Needs people and budget, not code.* |
 | 0.7 — Reading and writing | बाह्रखरी tracing, reading 2–3-letter words (घर, कलम, माछा) with the blend engine |

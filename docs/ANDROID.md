@@ -79,3 +79,16 @@ After changing web code, run `npm run android:sync` again before rebuilding.
   `akshar-yatra-debug-apk` artifact.
 - ⏳ **Not yet installed on a real phone.** Check on a low-end device: Nepali and UK English TTS, the
   microphone permission prompt, the back button and edge-to-edge insets.
+
+## Web hosting (GitHub Pages)
+
+`.github/workflows/pages.yml` builds the PWA and publishes it to
+**https://udeep-dotcom.github.io/Power/** on every push to the app branch (after the unit tests).
+One-time setup by a repository admin (a workflow is not allowed to do it itself):
+1. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
+2. **Settings → Environments → github-pages → Deployment branches and tags:** add the app branch
+   (`ccr-a87e6944-4h6eze`), or allow all branches. By default only the default branch may deploy.
+3. **Actions → "Deploy web app to GitHub Pages" → Run workflow** (or push any commit).
+
+The site is public. It collects nothing: progress and Voice Studio recordings stay in each
+visitor's browser.

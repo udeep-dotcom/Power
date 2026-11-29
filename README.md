@@ -15,7 +15,19 @@ Capacitor so it runs fully offline.
 | 👄 Phonics research | [`docs/PHONICS_RESEARCH.md`](docs/PHONICS_RESEARCH.md): what Jolly Phonics, Google Read Along and ELSA do, what we adopted and rejected, Nepali-specific findings, sources |
 | 🤖 Android | [`docs/ANDROID.md`](docs/ANDROID.md): build, publish, what is Android-specific |
 | 🎙️ Audio | [`docs/AUDIO.md`](docs/AUDIO.md) + [`docs/recording-script.csv`](docs/recording-script.csv): 897 lines in priority order (Nepali and UK English voices), recordable in the app's Voice Studio |
+| 🎤 Voice casting | [`docs/VOICE_CASTING.md`](docs/VOICE_CASTING.md): who should voice the app, how to run the session, specs |
 | ✅ Content review | [`docs/CONTENT_REVIEW.md`](docs/CONTENT_REVIEW.md): every word and fact, as a checklist for a Nepali teacher |
+
+## v0.5.1 — getting real voices
+- **🌐 Hosted web app** on GitHub Pages (`.github/workflows/pages.yml`), the place to open the Voice
+  Studio on any phone or laptop (the mic needs HTTPS).
+- **🎙️ Studio for a real recording session:** every letter line shows how to say it (IPA plus a
+  direction in Nepali and English, `src/data/pronunciation.ts`). Space records, a clean take moves
+  on by itself, ▶▶ plays a whole tab back, and ⬆️ loads a voice artist's zip on any device.
+- **Who should speak:** [`docs/VOICE_CASTING.md`](docs/VOICE_CASTING.md), the brief for hiring a
+  Nepali voice and a UK phonics voice, with session plan and specs.
+- Until then, the app picks the most natural voice each device has (Edge "Natural", Apple
+  "Enhanced", Google voices) and falls back to an offline voice when there's no internet.
 
 ## What's new in v0.5
 - **🎙️ Voice Studio (Parent zone).** Record a grandparent's or parent's voice line by line. Takes are
@@ -84,12 +96,16 @@ Capacitor so it runs fully offline.
   speech that falls back from recorded audio to native TTS to browser TTS. No ads, no tracking, works
   offline.
 
+## Play it
+**Web:** https://udeep-dotcom.github.io/Power/ (after GitHub Pages is switched on, see `docs/ANDROID.md` → Web hosting).
+**Android:** the debug APK from the latest "Build web + Android" run (artifact `akshar-yatra-debug-apk`).
+
 ## Run it
 ```bash
 npm ci
 npm run dev            # http://localhost:5173
-npm test               # 232 unit tests (content, phonics data, trace scoring, saves/players, age levels, Nepali-first)
-npm run test:e2e       # 33 Playwright end-to-end tests against the production build (incl. a fake mic)
+npm test               # 238 unit tests (content, phonics data, trace scoring, saves/players, age levels, Nepali-first)
+npm run test:e2e       # 34 Playwright end-to-end tests against the production build (incl. a fake mic)
 npm run build          # dist/ (PWA)
 npm run build:single   # dist-single/index.html — one self-contained file to share
 npm run android:sync   # build + copy into android/ (then open in Android Studio)

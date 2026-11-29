@@ -76,9 +76,10 @@ describe('Nepali sound map (वर्ग)', () => {
       expect(t.ne).toMatch(/पाठ्यपुस्तक/);
       expect(t.en).toMatch(/School books/);
     }
-    // the five वर्ग rows match the textbook, so they never carry a note
-    for (const v of VARGAS) v.letters.forEach((id) => expect(TEXTBOOK_PLACE[id]).toBeUndefined());
-    expect(Object.keys(TEXTBOOK_PLACE).sort()).toEqual(['ra', 'sha', 'ssa', 'wa']);
+    // in the वर्ग rows only च छ ज झ differ (said "ts/dz" today); the others match the textbook
+    const rowNotes = VARGAS.flatMap((v) => v.letters).filter((id) => TEXTBOOK_PLACE[id]);
+    expect(rowNotes.sort()).toEqual(['cha', 'chha', 'ja', 'jha']);
+    expect(Object.keys(TEXTBOOK_PLACE).sort()).toEqual(['cha', 'chha', 'ja', 'jha', 'ra', 'sha', 'ssa', 'wa']);
   });
   it('letters outside the five rows get their own "how" (a row\'s description is wrong for स र ल)', () => {
     const inRows = new Set(VARGAS.flatMap((v) => v.letters));

@@ -812,7 +812,7 @@
 .studio { display: flex; flex-direction: column; gap: 12px; }
 .studio-head { display: flex; align-items: center; gap: 12px; }
 .studio-head h3 { margin: 0; font-size: 22px; }
-.studio-intro, .studio-warn { margin: 0; font-size: 15px; font-weight: 700; color: var(--ink-2); line-height: 1.45; }
+.studio-intro, .studio-warn { margin: 0; padding: 12px 14px; font-size: 15px; font-weight: 700; color: var(--ink-2); line-height: 1.45; }
 .studio-warn { background: #fff4e5; color: #8a4b00; }
 .studio-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: thin; }
 .studio-tab { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 12px; border-radius: 14px; background: #fff; box-shadow: var(--shadow-sm); font-weight: 800; font-size: 14px; color: var(--ink-2); }
@@ -840,3 +840,13 @@
 .studio-row .sr-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .studio-foot { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .studio-entry .btn { align-self: flex-start; }
+/* Voice Studio: pronunciation guide and session options */
+.studio-pron { display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border-radius: 14px; background: #eef6ff; border: 2px solid #cfe6ff; }
+.studio-pron .sp-ipa { font: 800 22px/1.2 'Noto Sans', system-ui, sans-serif; color: var(--sky-d); white-space: nowrap; }
+.studio-pron .sp-tip { display: flex; flex-direction: column; gap: 2px; font-size: 16px; font-weight: 700; color: var(--ink); }
+.studio-pron .sp-tip small { font-size: 13px; color: var(--ink-2); }
+.studio-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.studio-opts label { display: inline-flex; align-items: center; gap: 6px; }
+.studio-opts input { width: 18px; height: 18px; accent-color: var(--crimson); }
+.studio-card.phase-review { box-shadow: 0 0 0 3px var(--sky), var(--shadow-sm); }
+@media (hover: none) { .studio-keys { display: none; } }

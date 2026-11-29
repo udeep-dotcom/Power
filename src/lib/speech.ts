@@ -25,6 +25,9 @@ let nativeEnglish: NativeTts | null = null;
 /** English is UK English (the families' choice): phonics as taught in UK primary schools. */
 let nativeEnglishLang = 'en-GB';
 let englishVoice: SpeechSynthesisVoice | null = null;
+/** offline back-ups: the most natural voices are often online-only and fail without a connection */
+let webVoiceLocal: SpeechSynthesisVoice | null = null;
+let englishVoiceLocal: SpeechSynthesisVoice | null = null;
 const UK = /^en[-_]GB/i;
 let currentAudio: HTMLAudioElement | null = null;
 let ready: Promise<void> | null = null;
@@ -118,13 +121,27 @@ async function initNative() {
   } catch { /* plugin unavailable */ }
 }
 
+/** Browsers list robotic and natural voices side by side; pick the most human-sounding one.
+ *  Edge has "… Online (Natural)" voices (including Nepali Hemkala and Sagar), Apple has
+ *  "Enhanced"/"Premium", Chrome has "Google …" network voices; eSpeak-style voices go last. */
+export function voiceQuality(v: { name: string; localService: boolean }): number {
+  const n = v.name;
+  return (/natural/i.test(n) ? 50 : 0) + (/neural/i.test(n) ? 40 : 0) + (/premium/i.test(n) ? 35 : 0) + (/enhanced/i.test(n) ? 30 : 0)
+    + (/online/i.test(n) ? 20 : 0) + (/google/i.test(n) ? 15 : 0) + (v.localService ? 0 : 5) - (/espeak|compact|robot/i.test(n) ? 60 : 0);
+}
+const best = <V extends { name: string; localService: boolean }>(list: V[]): V | null =>
+  list.length ? [...list].sort((a, b) => voiceQuality(b) - voiceQuality(a))[0] : null;
+
 function initWeb(): Promise<void> {
   return new Promise((resolve) => {
     if (typeof speechSynthesis === 'undefined') return resolve();
     const pick = () => {
       const vs = speechSynthesis.getVoices();
-      webVoice = vs.find((v) => /^ne/i.test(v.lang)) ?? vs.find((v) => /^hi/i.test(v.lang)) ?? null;
-      englishVoice = vs.find((v) => UK.test(v.lang) && v.localService) ?? vs.find((v) => UK.test(v.lang)) ?? vs.find((v) => /^en/i.test(v.lang)) ?? null;
+      webVoice = best(vs.filter((v) => /^ne/i.test(v.lang))) ?? best(vs.filter((v) => /^hi/i.test(v.lang)));
+      englishVoice = best(vs.filter((v) => UK.test(v.lang))) ?? best(vs.filter((v) => /^en/i.test(v.lang)));
+      const local = vs.filter((v) => v.localService);
+      webVoiceLocal = best(local.filter((v) => /^ne/i.test(v.lang))) ?? best(local.filter((v) => /^hi/i.test(v.lang)));
+      englishVoiceLocal = best(local.filter((v) => UK.test(v.lang))) ?? best(local.filter((v) => /^en/i.test(v.lang)));
       return vs.length > 0;
     };
     if (pick()) return resolve();
@@ -189,7 +206,11 @@ async function speakNepali(text: string, clip?: string, opts: SpeakOpts = {}): P
     } catch { /* fall through */ }
   }
 
-  if (webVoice && typeof speechSynthesis !== 'undefined') return speakWeb(text, webVoice, webVoice.lang, opts.slow ? 0.45 : 0.8);
+  if (webVoice && typeof speechSynthesis !== 'undefined') {
+    const rate = opts.slow ? 0.45 : 0.8;
+    if (await speakWeb(text, webVoice, webVoice.lang, rate)) return true;
+    if (webVoiceLocal && webVoiceLocal !== webVoice) return speakWeb(text, webVoiceLocal, webVoiceLocal.lang, rate); // offline
+  }
   return false;
 }
 
@@ -207,7 +228,9 @@ async function speakEnglish(text: string, clip?: string, opts: SpeakOpts = {}): 
     try { await nativeEnglish.speak({ text, lang: nativeEnglishLang, rate: opts.slow ? 0.5 : 0.95, pitch: 1.1, volume: 1, category: 'ambient' }); return true; } catch { /* fall through */ }
   }
   if (typeof speechSynthesis === 'undefined') return false;
-  return speakWeb(text, englishVoice, 'en-GB', opts.slow ? 0.5 : 0.95);
+  const rate = opts.slow ? 0.5 : 0.95;
+  if (await speakWeb(text, englishVoice, 'en-GB', rate)) return true;
+  return englishVoiceLocal && englishVoiceLocal !== englishVoice ? speakWeb(text, englishVoiceLocal, englishVoiceLocal.lang, rate) : false;
 }
 
 export type EnglishVoice = 'recorded' | 'uk' | 'other' | 'none';
@@ -229,7 +252,8 @@ function speakWeb(text: string, voice: SpeechSynthesisVoice | null, lang: string
     let done = false;
     const finish = (ok: boolean) => { if (!done) { done = true; resolve(ok); } };
     u.onend = () => finish(true);
-    u.onerror = () => finish(false);
+    // cancelled on purpose (stopSpeech) is not a failure: don't retry it with another voice
+    u.onerror = (e) => finish(e.error === 'interrupted' || e.error === 'canceled');
     speechSynthesis.speak(u);
     // Some engines never fire onend; allow time proportional to the text length.
     setTimeout(() => finish(true), 2500 + text.length * 140);

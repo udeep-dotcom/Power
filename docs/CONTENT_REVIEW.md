@@ -405,6 +405,10 @@ Check each sentence for accuracy, cultural sensitivity and child-appropriateness
 
 **Spoken and textbook places are both shown.** The mouth lights up where the sound is made *in today's speech*; where the Sanskrit उच्चारण-स्थान taught in school differs, a 📘 line says so. Check these lines:
 
+- ☐ **च** 📘 पाठ्यपुस्तकमा: तालव्य। बोल्दा धेरैले दाँतको पछाडिबाट "त्स" जस्तो भन्छन्। — School books: palatal. When we speak, many say it further forward, like "tsa".
+- ☐ **छ** 📘 पाठ्यपुस्तकमा: तालव्य। बोल्दा धेरैले "त्स" जस्तो, हावासँग। — School books: palatal. When we speak, many say "tsa" with a puff.
+- ☐ **ज** 📘 पाठ्यपुस्तकमा: तालव्य। बोल्दा धेरैले "द्ज" जस्तो भन्छन्। — School books: palatal. When we speak, many say it like "dza".
+- ☐ **झ** 📘 पाठ्यपुस्तकमा: तालव्य। बोल्दा धेरैले "द्ज" जस्तो, सासका साथ। — School books: palatal. When we speak, many say "dza", breathy.
 - ☐ **श** 📘 पाठ्यपुस्तकमा: तालव्य (तालुबाट)। बोल्दा प्रायः "स" जस्तै। — School books: palatal. When we speak, usually like "sa".
 - ☐ **ष** 📘 पाठ्यपुस्तकमा: मूर्धन्य (जिब्रो फर्काएर)। बोल्दा प्रायः "स" जस्तै। — School books: retroflex. When we speak, usually like "sa".
 - ☐ **र** 📘 पाठ्यपुस्तकमा: मूर्धन्य। बोल्दा जिब्रोको टुप्पोले दाँतको ठीक पछाडि छुन्छ। — School books: retroflex. When we speak, the tongue tip taps just behind the teeth.
@@ -508,3 +512,61 @@ v0.4.1: *vest/west* was dropped ("west" can't be pictured for under-6s) and repl
 - ☐ **Only English: f · v · z · th** — यी आवाजका लागि नेपाली अक्षर छैन — ओठ, दाँत र जिब्रो मिलाएर बनाउँछौं। — No Nepali letter makes these sounds — we shape them with lips, teeth and tongue.
 - ☐ **Only Nepali: घ झ ढ ध भ** — आवाज + हावा: अङ्ग्रेजीमा यस्ता आवाज छैनन्। — Buzz + a puff of air: English has no sounds like these.
 - ☐ **Only Nepali: त / ट** — नेपालीमा दुईवटा "t" छन्: दाँतको त र फर्काएको ट। — Nepali has two "t" sounds: त at the teeth, ट with the tongue turned up.
+
+## 11. How each letter is to be SAID (guide for the voice artist)
+
+**Reviewer:** a Nepali teacher. The Voice Studio shows this on every letter line, so a mistake here becomes a mistake in the recording. Check the IPA and the direction.
+
+| ✓ | Letter | Roman | IPA | Direction (ne) | Direction (en) |
+|---|---|---|---|---|---|
+| ☐ | **अ** | a | /ʌ/ | छोटो, खुकुलो "अ"। | Short, relaxed "uh", like the u in "cup". |
+| ☐ | **आ** | aa | /a/ | खुला "आ", अ भन्दा अलि लामो। | Open "aa" as in "father", a little longer than अ. |
+| ☐ | **इ** | i | /i/ | "इ" — ई जस्तै सुनिन्छ। | "ee" as in "see". Sounds the same as ई. |
+| ☐ | **ई** | ii | /i/ | इ जस्तै सुनिन्छ; फरक लेख्दा मात्र। | Same sound as इ; only the spelling is long. |
+| ☐ | **उ** | u | /u/ | "उ" — ऊ जस्तै सुनिन्छ। | "oo" as in "food". Sounds the same as ऊ. |
+| ☐ | **ऊ** | uu | /u/ | उ जस्तै सुनिन्छ; फरक लेख्दा मात्र। | Same sound as उ; only the spelling is long. |
+| ☐ | **ऋ** | ri | /ri/ | "रि" भनेर। | Said "ri" (रि). |
+| ☐ | **ए** | e | /e/ | सफा "ए", अन्त्यमा "इ" नमिलाउने। | A pure "e" as in "café", with no "ee" glide at the end. |
+| ☐ | **ऐ** | ai | /ʌi/ | "अइ" जोडिएर। | "ai": अ gliding into इ, as in "my". |
+| ☐ | **ओ** | o | /o/ | सफा "ओ", अन्त्यमा "उ" नमिलाउने। | A pure "o", with no "oo" glide at the end. |
+| ☐ | **औ** | au | /ʌu/ | "अउ" जोडिएर। | "au": अ gliding into उ, as in "now". |
+| ☐ | **अं** | am | /ʌm ~ ʌ̃/ | वर्णमाला भनेझैं "अम्" — नाकबाट। | As children recite it: "am", with the sound going through the nose. |
+| ☐ | **अः** | ah | /ʌɦ/ | वर्णमाला भनेझैं "अह्" — अन्त्यमा हल्का सास। | As children recite it: "ah" with a soft breath at the end. |
+| ☐ | **क** | ka | /kʌ/ | "क" — हावाको झोक्का नआओस् (हत्केला मुखअगाडि राखेर जाँच्नुहोस्)। | "kuh" — no puff of air (check with a palm in front of the mouth). |
+| ☐ | **ख** | kha | /kʰʌ/ | "ख" — बलियो हावाको झोक्कासँग। | "kuh" with a strong puff of air. |
+| ☐ | **ग** | ga | /ɡʌ/ | "ग" — घाँटी गुन्जिन्छ, हावा आउँदैन। | "guh": the throat buzzes, no puff. |
+| ☐ | **घ** | gha | /ɡʱʌ/ | "घ" — घाँटी गुन्जिन्छ र हावा पनि आउँछ — "ग" होइन, "घ"। | "guh" where the throat buzzes AND breath comes out (breathy). Not "ga". |
+| ☐ | **ङ** | nga | /ŋʌ/ | "ङ" — sing को "ng" अनि अ। "न" होइन। | The "ng" of "sing", then अ. Never "na". |
+| ☐ | **च** | cha | /t͡sʌ/ | "च" — नेपालीमा प्रायः "त्स" जस्तो, अङ्ग्रेजी "cha" भन्दा नरम। | Usually "tsuh" in Nepali, softer than English "cha". |
+| ☐ | **छ** | chha | /t͡sʰʌ/ | "छ" — "त्स" बलियो हावाको झोक्कासँग। | "tsuh" with a strong puff of air. |
+| ☐ | **ज** | ja | /d͡zʌ/ | "ज" — प्रायः "द्ज" जस्तो, अङ्ग्रेजी "ja" भन्दा नरम। | Usually "dzuh", softer than English "ja". |
+| ☐ | **झ** | jha | /d͡zʱʌ/ | "झ" — "द्ज" अनि घाँटी गुन्जिन्छ र हावा पनि आउँछ — "ग" होइन, "घ"। | "dzuh" where the throat buzzes AND breath comes out (breathy). |
+| ☐ | **ञ** | nya | /ɲʌ/ | "ञ" — canyon को "ny" जस्तो। "न" होइन। | "ny" as in "canyon", then अ. Not "na". |
+| ☐ | **ट** | Ta | /ʈʌ/ | "ट" — जिब्रो पछाडि फर्काएर तालुमा छोएर। त भन्दा कडा। | Tongue tip curled back to the roof of the mouth. Harder than त. |
+| ☐ | **ठ** | Tha | /ʈʰʌ/ | "ठ" — ट जस्तै, बलियो हावाको झोक्कासँग। | Like ट, with a strong puff of air. |
+| ☐ | **ड** | Da | /ɖʌ/ | "ड" — जिब्रो फर्काएर, घाँटी गुन्जिन्छ। | Tongue curled back; the throat buzzes. |
+| ☐ | **ढ** | Dha | /ɖʱʌ/ | "ढ" — ड जस्तै, घाँटी गुन्जिन्छ र हावा पनि आउँछ — "ग" होइन, "घ"। | Like ड, where the throat buzzes AND breath comes out (breathy). |
+| ☐ | **ण** | Na | /ɳʌ/ | "ण" — वर्णमालामा जिब्रो फर्काएर भनिन्छ (बोलीमा प्रायः न जस्तो)। | In the chart, said with the tongue curled back (in everyday words it often sounds like न). |
+| ☐ | **त** | ta | /t̪ʌ/ | "त" — जिब्रोको टुप्पो माथिल्लो दाँतमा। अङ्ग्रेजी t भन्दा नरम। | Tongue tip ON the back of the top teeth. Softer than English t. |
+| ☐ | **थ** | tha | /t̪ʰʌ/ | "थ" — त जस्तै, बलियो हावाको झोक्कासँग। (अङ्ग्रेजी "th" होइन) | Like त, with a strong puff of air. Not English "th". |
+| ☐ | **द** | da | /d̪ʌ/ | "द" — जिब्रो दाँतमा, घाँटी गुन्जिन्छ। | Tongue on the teeth; the throat buzzes. |
+| ☐ | **ध** | dha | /d̪ʱʌ/ | "ध" — द जस्तै, घाँटी गुन्जिन्छ र हावा पनि आउँछ — "ग" होइन, "घ"। | Like द, where the throat buzzes AND breath comes out (breathy). |
+| ☐ | **न** | na | /nʌ/ | "न"। | "nuh". |
+| ☐ | **प** | pa | /pʌ/ | "प" — हावाको झोक्का नआओस् (हत्केला मुखअगाडि राखेर जाँच्नुहोस्)। | "puh" — no puff of air (check with a palm in front of the mouth). |
+| ☐ | **फ** | pha | /pʰʌ/ | "फ" — बलियो हावाको झोक्कासँग। ("फ" लाई "f" नबनाउने) | "puh" with a strong puff of air. Don't turn it into "f". |
+| ☐ | **ब** | ba | /bʌ/ | "ब"। | "buh". |
+| ☐ | **भ** | bha | /bʱʌ/ | "भ" — घाँटी गुन्जिन्छ र हावा पनि आउँछ — "ग" होइन, "घ"। (बात र भातको फरक) | "buh" where the throat buzzes AND breath comes out (breathy). (the difference between बात and भात). |
+| ☐ | **म** | ma | /mʌ/ | "म"। | "muh". |
+| ☐ | **य** | ya | /jʌ/ | "य"। | "yuh". |
+| ☐ | **र** | ra | /rʌ/ | "र" — जिब्रोको टुप्पोले एक पटक छिटो छुने। | One quick tap of the tongue tip. |
+| ☐ | **ल** | la | /lʌ/ | "ल"। | "luh". |
+| ☐ | **व** | wa | /wʌ/ | "व" — गोलो ओठले "व"। | "wuh" with rounded lips. |
+| ☐ | **श** | sha | /sʌ/ | "श" — बोलीमा स जस्तै। नामका लागि आफ्नो विद्यालयमा भनिने तरिका (जस्तै "तालव्य श")। | Sounds like स in speech. For the letter's NAME, use the way your school recites it (e.g. "talabya sha"). |
+| ☐ | **ष** | Sha | /sʌ/ | "ष" — बोलीमा स जस्तै। नामका लागि विद्यालयको तरिका (जस्तै "मूर्धन्य ष")। | Sounds like स in speech. For the NAME, use the school recitation (e.g. "murdhanya sha"). |
+| ☐ | **स** | sa | /sʌ/ | "स" (जस्तै "दन्त्य स")। | "suh" (recited e.g. "dantya sa"). |
+| ☐ | **ह** | ha | /ɦʌ/ | "ह" — सास मिसिएको, घाँटी गुन्जिने "ह"। | A breathy "huh" with the throat buzzing. |
+| ☐ | **क्ष** | ksha | /t͡sʰjʌ/ | "क्ष" — नेपालीमा "छ्य" (क्षमा = छ्यमा)। | Nepali says "chhya" (क्षमा = "chhyama"), not "ksha". |
+| ☐ | **त्र** | tra | /t̪rʌ/ | "त्र" — त अनि र एकैसाथ। | त and र together: "truh" (tongue on the teeth, then a tap). |
+| ☐ | **ज्ञ** | gya | /ɡjʌ/ | "ज्ञ" — नेपालीमा "ग्य" (ज्ञान = ग्यान)। | Nepali says "gya" (ज्ञान = "gyaan"). |
+
+⚠ च छ ज झ are given as "ts / dz" (how most Nepali speakers say them today, per the Journal of the IPA description of Nepali); school recitation may be closer to English "ch / j". Decide which the voice artist should use for the letter names.

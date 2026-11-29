@@ -85,6 +85,10 @@ export const EXTRA_HOW: Record<string, T> = {
  *  is said today. The mouth map shows the spoken place and adds this line, so a teacher and a
  *  child abroad are both told the truth. */
 export const TEXTBOOK_PLACE: Record<string, T> = {
+  cha: { ne: 'पाठ्यपुस्तकमा: तालव्य। बोल्दा धेरैले दाँतको पछाडिबाट "त्स" जस्तो भन्छन्।', en: 'School books: palatal. When we speak, many say it further forward, like "tsa".' },
+  chha: { ne: 'पाठ्यपुस्तकमा: तालव्य। बोल्दा धेरैले "त्स" जस्तो, हावासँग।', en: 'School books: palatal. When we speak, many say "tsa" with a puff.' },
+  ja: { ne: 'पाठ्यपुस्तकमा: तालव्य। बोल्दा धेरैले "द्ज" जस्तो भन्छन्।', en: 'School books: palatal. When we speak, many say it like "dza".' },
+  jha: { ne: 'पाठ्यपुस्तकमा: तालव्य। बोल्दा धेरैले "द्ज" जस्तो, सासका साथ।', en: 'School books: palatal. When we speak, many say "dza", breathy.' },
   sha: { ne: 'पाठ्यपुस्तकमा: तालव्य (तालुबाट)। बोल्दा प्रायः "स" जस्तै।', en: 'School books: palatal. When we speak, usually like "sa".' },
   ssa: { ne: 'पाठ्यपुस्तकमा: मूर्धन्य (जिब्रो फर्काएर)। बोल्दा प्रायः "स" जस्तै।', en: 'School books: retroflex. When we speak, usually like "sa".' },
   ra: { ne: 'पाठ्यपुस्तकमा: मूर्धन्य। बोल्दा जिब्रोको टुप्पोले दाँतको ठीक पछाडि छुन्छ।', en: 'School books: retroflex. When we speak, the tongue tip taps just behind the teeth.' },
