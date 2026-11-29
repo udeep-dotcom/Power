@@ -1,0 +1,44 @@
+name: Deploy web app to GitHub Pages
+
+# Publishes the PWA (dist/) to https://udeep-dotcom.github.io/Power/ on every push to the app's
+# branch. The web version matters beyond play: it is where a family or a voice artist opens the
+# Voice Studio (Parent zone) to record and export real voices — the browser needs HTTPS for the mic.
+
+on:
+  push:
+    branches: ['ccr-a87e6944-4h6eze']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+        with:
+          # turns Pages on (source: GitHub Actions) if it isn't yet; needs the repo to allow it
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
