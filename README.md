@@ -97,7 +97,7 @@ Capacitor so it runs fully offline.
   offline.
 
 ## Play it
-**Web:** https://udeep-dotcom.github.io/Power/ (after GitHub Pages is switched on, see `docs/ANDROID.md` → Web hosting).
+**Web:** https://udeep-dotcom.github.io/Power/ (redeployed on every push to the app branch; see `docs/ANDROID.md` → Web hosting).
 **Android:** the debug APK from the latest "Build web + Android" run (artifact `akshar-yatra-debug-apk`).
 
 ## Run it
