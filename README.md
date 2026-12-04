@@ -12,19 +12,26 @@ pip install -r requirements.txt
 python -m pytest                 # run tests (no network or API needed)
 
 python -m portal demo            # load FICTIONAL demo data
-EDITOR_PASSWORD=change-me python -m portal serve   # http://127.0.0.1:5000 ; editor area at /admin
+EDITORS=editor:change-me python -m portal serve   # http://127.0.0.1:5000 ; editor area at /admin
 ```
 
-## Running for real
-1. Verify each feed URL in `config/sources.json` in a browser and set `"verified": true`.
-2. Set up Claude API credentials: `ant auth login` (or set `ANTHROPIC_API_KEY`).
-3. Every 15 minutes (cron or systemd timer): `python -m portal run --only-verified`
-4. Run the website behind a proper server (e.g. `gunicorn "portal.web:create_app()"`) with HTTPS, and set a strong `EDITOR_PASSWORD`.
+## Going live
+See **[DEPLOY.md](DEPLOY.md)**: domain, server, one-command start with automatic HTTPS (`docker compose up -d --build`).
+
+Useful commands:
+- `python -m portal check-feeds --save`: test feeds, discover the right URLs, save them
+- `python -m portal check`: launch readiness checklist
+- `python -m portal worker`: pipeline every 15 minutes + daily backup
 
 Every story goes to the editor queue (`/admin`) before publication. `AUTO_PUBLISH=true` lets non-sensitive stories publish automatically; stories that are sensitive or touch the owners' business interests (`config/sensitive_keywords.json`) **always** need an editor.
 
 ## Pipeline
 `ingest` (RSS only; headline, link, ≤300-char excerpt; honours robots.txt) → `cluster` (character n-gram similarity, per language) → `summarize` (Claude, strict JSON schema, guardrails enforced in code) → editor review → website.
+
+## Security and privacy
+- Editor area: named editor logins, CSRF protection, slowed-down password guessing.
+- Submission form: spam trap + 5 per hour limit. **IP addresses are never stored** (only a keyed hash, used for the rate limit) to protect people who report issues.
+- Security headers, HTTPS with HSTS (via Caddy), runs as a non-root user.
 
 ## Known limits of v1
 - Nepali and English articles about the same event are not yet grouped together.

@@ -1,0 +1,9 @@
+{
+  "_note": "Change these before launch. base_url is used for sharing links and the sitemap.",
+  "name_ne": "[पोर्टलको नाम]",
+  "name_en": "[PORTAL NAME]",
+  "base_url": "https://example.com",
+  "contact_email": "editor@example.com",
+  "description_ne": "नेपालका प्रमुख समाचार माध्यमले एउटै घटना कसरी लेखे — तटस्थ सारांश र स्रोतसहित।",
+  "description_en": "How Nepal's major outlets covered the same event — with a neutral summary and sources."
+}

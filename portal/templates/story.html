@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% from "_source_name.html" import source_name with context %}
-{% block title %}{{ s.summary['headline_' + lang] }} · {{ t('site_name') }}{% endblock %}
+{% block title %}{{ s.summary['headline_' + lang] }} · {{ site_name }}{% endblock %}
+{% block description %}{% if s.summary.bullets %}{{ s.summary.bullets[0]['text_' + lang] }}{% else %}{{ site_description }}{% endif %}{% endblock %}
+{% block og_type %}article{% endblock %}
 {% block content %}
 <article class="card">
   <h1>{{ s.summary['headline_' + lang] }}</h1>
@@ -15,7 +17,7 @@
     <h3>{{ t('disagreements') }}</h3>
     <ul>{% for d in s.summary.disagreements %}<li>{{ d['text_' + lang] }}</li>{% endfor %}</ul>
   {% endif %}
-  <div class="notice">{{ t('machine_note') }} {{ t('approved_by') }}: {{ s.row['approved_by'] }}, {{ s.row['approved_at'] }}</div>
+  <div class="notice">{{ t('machine_note') }} {{ t('approved_by') }}: {{ s.row['approved_by'] }}, {{ s.row['approved_at']|npt }}</div>
 </article>
 
 <section class="card">
@@ -26,7 +28,7 @@
     <tr>
       <td><strong>{{ source_name(a['source_id']) }}</strong><br>
         <a href="{{ a['url'] }}" rel="noopener nofollow" target="_blank">{{ a['title'] }}</a>
-        <div class="meta">{{ a['published_at'] }}</div></td>
+        <div class="meta">{{ a['published_at']|npt }}</div></td>
       <td>{% if r %}<span class="score score-{{ r.score }}">{{ r.score }}/3</span><br><span class="meta">{{ r['reason_' + lang] }}</span>{% else %}–{% endif %}</td>
     </tr>
     {% endfor %}
@@ -36,7 +38,7 @@
 {% if corrections %}
 <section class="card">
   <h3>{{ t('corrections') }}</h3>
-  <ul>{% for c in corrections %}<li><span class="meta">{{ c['created_at'] }}</span> — {{ c['text'] }}</li>{% endfor %}</ul>
+  <ul>{% for c in corrections %}<li><span class="meta">{{ c['created_at']|npt }}</span> — {{ c['text'] }}</li>{% endfor %}</ul>
 </section>
 {% endif %}
 {% endblock %}

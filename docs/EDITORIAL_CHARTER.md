@@ -1,7 +1,7 @@
 # Editorial Charter
 
-**Working name:** [PORTAL NAME] — replace before publishing.
-**Version:** 0.1 (draft for owner and editor review)
+**Working name:** [PORTAL NAME] — replace before publishing.  
+**Version:** 0.1 (draft for owner and editor review)  
 **Effective from:** [DATE OF LAUNCH]
 
 This charter is our promise to readers. It is public. If we break it, anyone may hold us to it.

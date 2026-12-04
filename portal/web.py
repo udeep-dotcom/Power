@@ -1,23 +1,57 @@
 """Public website + editor review queue. Server-rendered, no JavaScript needed."""
+import hashlib
 import hmac
 import json
 import os
+import time
+from datetime import datetime, timedelta, timezone
 from functools import wraps
 
+import markdown as md
 from flask import Flask, Response, abort, g, redirect, render_template, request, url_for
+from markupsafe import Markup
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from . import db
 from .i18n import make_t
-from .sources import sources_by_id
+from .sources import load_site, sources_by_id
 
 DOCS_DIR = os.path.join(os.path.dirname(__file__), "..", "docs")
 MAX_FIELD = 5000
+SUBMISSIONS_PER_HOUR = 5
+NEPAL_TZ = timezone(timedelta(hours=5, minutes=45))  # Nepal has no daylight saving
+
+SECURITY_HEADERS = {
+    "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+                               "form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+}
+
+
+def load_editors() -> dict[str, str]:
+    """EDITORS="ram:password1,sita:password2". EDITOR_PASSWORD alone gives a single user 'editor'."""
+    editors = {}
+    for pair in filter(None, (p.strip() for p in os.environ.get("EDITORS", "").split(","))):
+        name, _, password = pair.partition(":")
+        if name and password:
+            editors[name.strip()] = password
+    if not editors and os.environ.get("EDITOR_PASSWORD"):
+        editors["editor"] = os.environ["EDITOR_PASSWORD"]
+    return editors
 
 
 def create_app(db_path: str | None = None) -> Flask:
     app = Flask(__name__)
-    app.config["DB_PATH"] = db_path
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
+    app.config.update(
+        DB_PATH=db_path,
+        MAX_CONTENT_LENGTH=64 * 1024,
+        SECRET_KEY=os.environ.get("SECRET_KEY") or os.urandom(32),
+    )
     sources = sources_by_id()
+    site = load_site()
 
     def conn():
         if "conn" not in g:
@@ -30,16 +64,44 @@ def create_app(db_path: str | None = None) -> Flask:
         if c is not None:
             c.close()
 
-    @app.context_processor
-    def inject():
-        lang = request.args.get("lang", "ne")
-        if lang not in ("ne", "en"):
-            lang = "ne"
-        return {"lang": lang, "other": "en" if lang == "ne" else "ne", "t": make_t(lang), "sources": sources}
-
     def lang() -> str:
         value = request.args.get("lang", "ne")
         return value if value in ("ne", "en") else "ne"
+
+    def sign(value: str) -> str:
+        return hmac.new(app.config["SECRET_KEY"] if isinstance(app.config["SECRET_KEY"], bytes)
+                        else app.config["SECRET_KEY"].encode(), value.encode(), hashlib.sha256).hexdigest()
+
+    @app.context_processor
+    def inject():
+        current = lang()
+        return {
+            "lang": current, "other": "en" if current == "ne" else "ne", "t": make_t(current),
+            "sources": sources, "site": site, "site_name": site[f"name_{current}"],
+            "site_description": site[f"description_{current}"],
+            "csrf": sign("csrf:" + g.editor) if "editor" in g else "",
+        }
+
+    @app.template_filter("npt")
+    def nepal_time(iso: str | None) -> str:
+        if not iso:
+            return ""
+        try:
+            return datetime.fromisoformat(iso).astimezone(NEPAL_TZ).strftime("%Y-%m-%d %H:%M NPT")
+        except ValueError:
+            return iso
+
+    @app.after_request
+    def headers(resp):
+        for key, value in SECURITY_HEADERS.items():
+            resp.headers.setdefault(key, value)
+        if request.path.startswith("/admin"):
+            resp.headers["Cache-Control"] = "no-store"
+        return resp
+
+    @app.errorhandler(404)
+    def not_found(_e):
+        return render_template("404.html"), 404
 
     def load_story(row) -> dict:
         articles = conn().execute(
@@ -58,6 +120,7 @@ def create_app(db_path: str | None = None) -> Flask:
             "clickbait": (worst_article, worst) if worst and worst["score"] >= 2 else None,
         }
 
+    # ---------- public pages ----------
     @app.get("/")
     def home():
         rows = conn().execute(
@@ -80,40 +143,84 @@ def create_app(db_path: str | None = None) -> Flask:
     @app.route("/submit", methods=["GET", "POST"])
     def submit():
         if request.method == "GET":
-            return render_template("submit.html", done=False, error=False)
+            return render_template("submit.html", done=False, error=None)
+        if request.form.get("website"):  # honeypot: invisible to people, filled in by spam bots
+            return render_template("submit.html", done=True, error=None)
         f = {k: (request.form.get(k) or "").strip()[:MAX_FIELD] for k in ("name", "contact", "title", "body", "evidence")}
         if not f["title"] or not f["body"]:
-            return render_template("submit.html", done=False, error=True, form=f), 400
+            return render_template("submit.html", done=False, error="required", form=f), 400
+        # Store only a keyed hash of the IP, never the IP itself: sources must be protected.
+        ip_hash = sign("ip:" + (request.remote_addr or ""))
+        since = (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat()
+        recent = conn().execute(
+            "SELECT COUNT(*) FROM submissions WHERE ip_hash = ? AND created_at >= ?", (ip_hash, since)
+        ).fetchone()[0]
+        if recent >= SUBMISSIONS_PER_HOUR:
+            return render_template("submit.html", done=False, error="rate", form=f), 429
         conn().execute(
-            "INSERT INTO submissions (created_at, name, contact, lang, title, body, evidence) VALUES (?,?,?,?,?,?,?)",
-            (db.now_iso(), f["name"], f["contact"], lang(), f["title"], f["body"], f["evidence"]),
+            "INSERT INTO submissions (created_at, name, contact, lang, title, body, evidence, ip_hash)"
+            " VALUES (?,?,?,?,?,?,?,?)",
+            (db.now_iso(), f["name"], f["contact"], lang(), f["title"], f["body"], f["evidence"], ip_hash),
         )
         conn().commit()
-        return render_template("submit.html", done=True, error=False)
+        return render_template("submit.html", done=True, error=None)
 
     @app.get("/standards")
     def standards():
         name = "EDITORIAL_CHARTER.ne.md" if lang() == "ne" else "EDITORIAL_CHARTER.md"
         with open(os.path.join(DOCS_DIR, name), encoding="utf-8") as fh:
-            text = fh.read()
-        return render_template("standards.html", text=text)
+            html = md.markdown(fh.read())  # our own trusted file, not user input
+        return render_template("standards.html", html=Markup(html))
+
+    @app.get("/sources")
+    def sources_page():
+        return render_template("sources.html", source_list=list(sources.values()))
 
     @app.get("/corrections")
     def corrections():
         rows = conn().execute("SELECT * FROM corrections ORDER BY created_at DESC").fetchall()
         return render_template("corrections.html", rows=rows)
 
+    @app.get("/healthz")
+    def healthz():
+        conn().execute("SELECT 1").fetchone()
+        return {"status": "ok"}
+
+    @app.get("/robots.txt")
+    def robots():
+        body = f"User-agent: *\nDisallow: /admin\nSitemap: {site['base_url']}/sitemap.xml\n"
+        return Response(body, mimetype="text/plain")
+
+    @app.get("/sitemap.xml")
+    def sitemap():
+        rows = conn().execute(
+            "SELECT id, updated_at FROM stories WHERE status='published' ORDER BY updated_at DESC LIMIT 1000"
+        ).fetchall()
+        base = site["base_url"]
+        urls = [f"<url><loc>{base}{p}</loc></url>" for p in ("/", "/standards", "/sources", "/corrections")]
+        urls += [f"<url><loc>{base}/story/{r['id']}</loc><lastmod>{r['updated_at'][:10]}</lastmod></url>" for r in rows]
+        xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' \
+              + "".join(urls) + "</urlset>"
+        return Response(xml, mimetype="application/xml")
+
     # ---------- editor area ----------
     def require_editor(view):
         @wraps(view)
         def wrapped(*args, **kwargs):
-            password = os.environ.get("EDITOR_PASSWORD")
+            editors = load_editors()
+            if not editors:
+                return Response("Set EDITORS (or EDITOR_PASSWORD) to enable the editor area.", 503)
             auth = request.authorization
-            if not password:
-                return Response("Set EDITOR_PASSWORD to enable the editor area.", 503)
-            if not auth or not hmac.compare_digest(auth.password or "", password):
+            expected = editors.get(auth.username) if auth and auth.username else None
+            if expected is None or not hmac.compare_digest((auth.password or "").encode(), expected.encode()):
+                time.sleep(0.5)  # slow down password guessing
                 return Response("Login required", 401, {"WWW-Authenticate": 'Basic realm="editor"'})
-            g.editor = auth.username or "editor"
+            g.editor = auth.username
+            # Browsers resend Basic auth automatically, so every POST must carry our token (CSRF protection).
+            if request.method == "POST" and not hmac.compare_digest(
+                request.form.get("csrf", ""), sign("csrf:" + g.editor)
+            ):
+                abort(403)
             return view(*args, **kwargs)
         return wrapped
 
@@ -143,16 +250,18 @@ def create_app(db_path: str | None = None) -> Flask:
             if request.form.get(key):
                 summary[key] = request.form[key].strip()
         if action == "publish":
-            if not summary.get("headline_ne") or not summary.get("headline_en"):
-                return Response("Both headlines are required before publishing.", 400)
+            if not summary.get("headline_ne") or not summary.get("headline_en") or not summary.get("bullets"):
+                return Response("Both headlines and a summary are required before publishing.", 400)
             conn().execute(
                 "UPDATE stories SET status='published', summary_json=?, approved_by=?, approved_at=?, updated_at=? WHERE id=?",
                 (json.dumps(summary, ensure_ascii=False), g.editor, db.now_iso(), db.now_iso(), story_id),
             )
         elif action == "reject":
             conn().execute("UPDATE stories SET status='rejected', updated_at=? WHERE id=?", (db.now_iso(), story_id))
+        elif action == "unpublish":
+            conn().execute("UPDATE stories SET status='needs_review', updated_at=? WHERE id=?", (db.now_iso(), story_id))
         elif action == "correct":
-            text = (request.form.get("correction") or "").strip()
+            text = (request.form.get("correction") or "").strip()[:MAX_FIELD]
             if text:
                 conn().execute(
                     "INSERT INTO corrections (story_id, created_at, text) VALUES (?,?,?)", (story_id, db.now_iso(), text)
@@ -173,3 +282,4 @@ def create_app(db_path: str | None = None) -> Flask:
         return redirect(url_for("admin"))
 
     return app
+

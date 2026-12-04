@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 {% from "_source_name.html" import source_name with context %}
 {% block content %}
-<h1>Editor queue</h1>
+<h1>Editor queue <span class="meta">— signed in as {{ g.editor }}</span></h1>
 {% if not queue %}<p class="meta">Nothing waiting for review.</p>{% endif %}
 {% for s in queue %}
 <section class="card">
   {% if s.row['sensitive'] %}<div class="disclosure"><strong>Sensitive:</strong> {{ s.row['sensitive_reason'] }}</div>{% endif %}
   {% if s.row['owner_interest'] %}<div class="disclosure">Owner-interest story: the disclosure note will be shown. Check it is fair to all sides.</div>{% endif %}
-  <form method="post" action="{{ url_for('admin_story', story_id=s.row['id']) }}">
+  <form method="post" action="{{ url_for('admin_story', story_id=s.row['id']) }}"><input type="hidden" name="csrf" value="{{ csrf }}">
     <label>Headline (Nepali)<input type="text" name="headline_ne" value="{{ s.summary.headline_ne or '' }}"></label>
     <label>Headline (English)<input type="text" name="headline_en" value="{{ s.summary.headline_en or '' }}"></label>
     <ul class="bullets">
@@ -31,10 +31,10 @@
 {% if not subs %}<p class="meta">No new submissions.</p>{% endif %}
 {% for sub in subs %}
 <section class="card">
-  <strong>{{ sub['title'] }}</strong> <span class="meta">({{ sub['lang'] }}, {{ sub['created_at'] }})</span>
+  <strong>{{ sub['title'] }}</strong> <span class="meta">({{ sub['lang'] }}, {{ sub['created_at']|npt }})</span>
   <p>{{ sub['body'] }}</p>
   <p class="meta">Evidence: {{ sub['evidence'] or '—' }}<br>From: {{ sub['name'] or 'anonymous' }} · {{ sub['contact'] or 'no contact' }}</p>
-  <form method="post" action="{{ url_for('admin_submission', sub_id=sub['id']) }}">
+  <form method="post" action="{{ url_for('admin_submission', sub_id=sub['id']) }}"><input type="hidden" name="csrf" value="{{ csrf }}">
     <button name="status" value="investigating">Investigate</button>
     <button name="status" value="dismissed" class="secondary">Dismiss</button>
   </form>
@@ -45,9 +45,10 @@
 {% for s in published %}
 <section class="card">
   <strong>#{{ s.row['id'] }} {{ s.summary.headline_en }}</strong>
-  <form method="post" action="{{ url_for('admin_story', story_id=s.row['id']) }}">
+  <form method="post" action="{{ url_for('admin_story', story_id=s.row['id']) }}"><input type="hidden" name="csrf" value="{{ csrf }}">
     <input type="text" name="correction" placeholder="What was wrong and what was changed">
     <button name="action" value="correct">Add correction</button>
+    <button name="action" value="unpublish" class="secondary">Unpublish</button>
   </form>
 </section>
 {% endfor %}

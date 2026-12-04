@@ -1,0 +1,44 @@
+# Production: website + background worker + Caddy (automatic HTTPS certificates).
+# Usage on the server:  cp .env.example .env  (fill it in)  then  docker compose up -d --build
+services:
+  web:
+    build: .
+    env_file: .env
+    volumes:
+      - data:/data
+      - ./config:/app/config
+      - ./docs:/app/docs:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  worker:
+    build: .
+    command: ["python", "-m", "portal", "worker"]
+    env_file: .env
+    volumes:
+      - data:/data
+      - ./config:/app/config
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [web]
+    restart: unless-stopped
+
+volumes:
+  data:
+  caddy_data:
+  caddy_config:

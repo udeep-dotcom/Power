@@ -3,7 +3,7 @@
 <section class="card">
   <h1>{{ t('corrections') }}</h1>
   {% if not rows %}<p class="meta">{{ t('no_corrections') }}</p>{% endif %}
-  <ul>{% for c in rows %}<li><span class="meta">{{ c['created_at'] }}</span> —
+  <ul>{% for c in rows %}<li><span class="meta">{{ c['created_at']|npt }}</span> —
     {% if c['story_id'] %}<a href="{{ url_for('story', story_id=c['story_id'], lang=lang) }}">#{{ c['story_id'] }}</a>:{% endif %} {{ c['text'] }}</li>{% endfor %}</ul>
 </section>
 {% endblock %}

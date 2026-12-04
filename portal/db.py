@@ -46,6 +46,7 @@ CREATE TABLE IF NOT EXISTS submissions (
     title TEXT NOT NULL,
     body TEXT NOT NULL,
     evidence TEXT NOT NULL DEFAULT '',
+    ip_hash TEXT NOT NULL DEFAULT '',
     status TEXT NOT NULL DEFAULT 'new'
 );
 
@@ -69,6 +70,9 @@ def connect(path: str | None = None) -> sqlite3.Connection:
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
+    conn.execute("PRAGMA busy_timeout = 5000")
+    if path != ":memory:":
+        conn.execute("PRAGMA journal_mode = WAL")  # website reads while the worker writes
     conn.executescript(SCHEMA)
     return conn
 

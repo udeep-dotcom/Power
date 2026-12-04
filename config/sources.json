@@ -1,15 +1,105 @@
 {
   "_note": "Feed URLs are UNVERIFIED guesses. Check each one in a browser before launch, set verified=true, and record the outlet's ownership/leaning on the public 'About our sources' page.",
   "sources": [
-    {"id": "onlinekhabar", "name": "Onlinekhabar", "name_ne": "अनलाइनखबर", "lang": "ne", "feed": "https://www.onlinekhabar.com/feed", "verified": false},
-    {"id": "setopati", "name": "Setopati", "name_ne": "सेतोपाटी", "lang": "ne", "feed": "https://www.setopati.com/feed", "verified": false},
-    {"id": "ratopati", "name": "Ratopati", "name_ne": "रातोपाटी", "lang": "ne", "feed": "https://www.ratopati.com/feed", "verified": false},
-    {"id": "ukaalo", "name": "Ukaalo", "name_ne": "उकालो", "lang": "ne", "feed": "https://ukaalo.com/feed", "verified": false},
-    {"id": "nagarik", "name": "Nagarik", "name_ne": "नागरिक", "lang": "ne", "feed": "https://nagariknews.nagariknetwork.com/feed", "verified": false},
-    {"id": "kantipur", "name": "Kantipur", "name_ne": "कान्तिपुर", "lang": "ne", "feed": "https://ekantipur.com/rss", "verified": false},
-    {"id": "kathmandupost", "name": "The Kathmandu Post", "name_ne": "द काठमाडौं पोस्ट", "lang": "en", "feed": "https://kathmandupost.com/rss", "verified": false},
-    {"id": "onlinekhabar_en", "name": "Onlinekhabar English", "name_ne": "अनलाइनखबर अंग्रेजी", "lang": "en", "feed": "https://english.onlinekhabar.com/feed", "verified": false},
-    {"id": "republica", "name": "My Republica", "name_ne": "माई रिपब्लिका", "lang": "en", "feed": "https://myrepublica.nagariknetwork.com/rss", "verified": false},
-    {"id": "risingnepal", "name": "The Rising Nepal", "name_ne": "द राइजिङ नेपाल", "lang": "en", "feed": "https://risingnepaldaily.com/rss", "verified": false}
+    {
+      "id": "onlinekhabar",
+      "name": "Onlinekhabar",
+      "name_ne": "अनलाइनखबर",
+      "lang": "ne",
+      "feed": "https://www.onlinekhabar.com/feed",
+      "verified": false,
+      "about_en": "Ownership and editorial leaning: to be documented by the editor before launch.",
+      "about_ne": "स्वामित्व र सम्पादकीय झुकाव: सुरुवातअघि सम्पादकले लेख्ने।"
+    },
+    {
+      "id": "setopati",
+      "name": "Setopati",
+      "name_ne": "सेतोपाटी",
+      "lang": "ne",
+      "feed": "https://www.setopati.com/feed",
+      "verified": false,
+      "about_en": "Ownership and editorial leaning: to be documented by the editor before launch.",
+      "about_ne": "स्वामित्व र सम्पादकीय झुकाव: सुरुवातअघि सम्पादकले लेख्ने।"
+    },
+    {
+      "id": "ratopati",
+      "name": "Ratopati",
+      "name_ne": "रातोपाटी",
+      "lang": "ne",
+      "feed": "https://www.ratopati.com/feed",
+      "verified": false,
+      "about_en": "Ownership and editorial leaning: to be documented by the editor before launch.",
+      "about_ne": "स्वामित्व र सम्पादकीय झुकाव: सुरुवातअघि सम्पादकले लेख्ने।"
+    },
+    {
+      "id": "ukaalo",
+      "name": "Ukaalo",
+      "name_ne": "उकालो",
+      "lang": "ne",
+      "feed": "https://ukaalo.com/feed",
+      "verified": false,
+      "about_en": "Ownership and editorial leaning: to be documented by the editor before launch.",
+      "about_ne": "स्वामित्व र सम्पादकीय झुकाव: सुरुवातअघि सम्पादकले लेख्ने।"
+    },
+    {
+      "id": "nagarik",
+      "name": "Nagarik",
+      "name_ne": "नागरिक",
+      "lang": "ne",
+      "feed": "https://nagariknews.nagariknetwork.com/feed",
+      "verified": false,
+      "about_en": "Ownership and editorial leaning: to be documented by the editor before launch.",
+      "about_ne": "स्वामित्व र सम्पादकीय झुकाव: सुरुवातअघि सम्पादकले लेख्ने।"
+    },
+    {
+      "id": "kantipur",
+      "name": "Kantipur",
+      "name_ne": "कान्तिपुर",
+      "lang": "ne",
+      "feed": "https://ekantipur.com/rss",
+      "verified": false,
+      "about_en": "Ownership and editorial leaning: to be documented by the editor before launch.",
+      "about_ne": "स्वामित्व र सम्पादकीय झुकाव: सुरुवातअघि सम्पादकले लेख्ने।"
+    },
+    {
+      "id": "kathmandupost",
+      "name": "The Kathmandu Post",
+      "name_ne": "द काठमाडौं पोस्ट",
+      "lang": "en",
+      "feed": "https://kathmandupost.com/rss",
+      "verified": false,
+      "about_en": "Ownership and editorial leaning: to be documented by the editor before launch.",
+      "about_ne": "स्वामित्व र सम्पादकीय झुकाव: सुरुवातअघि सम्पादकले लेख्ने।"
+    },
+    {
+      "id": "onlinekhabar_en",
+      "name": "Onlinekhabar English",
+      "name_ne": "अनलाइनखबर अंग्रेजी",
+      "lang": "en",
+      "feed": "https://english.onlinekhabar.com/feed",
+      "verified": false,
+      "about_en": "Ownership and editorial leaning: to be documented by the editor before launch.",
+      "about_ne": "स्वामित्व र सम्पादकीय झुकाव: सुरुवातअघि सम्पादकले लेख्ने।"
+    },
+    {
+      "id": "republica",
+      "name": "My Republica",
+      "name_ne": "माई रिपब्लिका",
+      "lang": "en",
+      "feed": "https://myrepublica.nagariknetwork.com/rss",
+      "verified": false,
+      "about_en": "Ownership and editorial leaning: to be documented by the editor before launch.",
+      "about_ne": "स्वामित्व र सम्पादकीय झुकाव: सुरुवातअघि सम्पादकले लेख्ने।"
+    },
+    {
+      "id": "risingnepal",
+      "name": "The Rising Nepal",
+      "name_ne": "द राइजिङ नेपाल",
+      "lang": "en",
+      "feed": "https://risingnepaldaily.com/rss",
+      "verified": false,
+      "about_en": "Ownership and editorial leaning: to be documented by the editor before launch.",
+      "about_ne": "स्वामित्व र सम्पादकीय झुकाव: सुरुवातअघि सम्पादकले लेख्ने।"
+    }
   ]
 }

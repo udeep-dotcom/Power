@@ -20,3 +20,9 @@ def sources_by_id() -> dict[str, dict]:
 def load_keywords() -> dict[str, list[str]]:
     data = _load("sensitive_keywords.json")
     return {"sensitive": data["sensitive"], "owner_interest": data["owner_interest"]}
+
+
+def load_site() -> dict:
+    site = _load("site.json")
+    site["base_url"] = os.environ.get("PORTAL_BASE_URL", site["base_url"]).rstrip("/")
+    return site

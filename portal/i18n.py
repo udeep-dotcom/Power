@@ -1,7 +1,6 @@
 """Interface text in Nepali and English. Have a native editor review the Nepali before launch."""
 
 STRINGS = {
-    "site_name": {"ne": "[पोर्टलको नाम]", "en": "[PORTAL NAME]"},
     "tagline": {"ne": "के भयो, कसले कसरी लेख्यो — स्रोतसहित।", "en": "What happened, and how each outlet covered it — with sources."},
     "home": {"ne": "गृहपृष्ठ", "en": "Home"},
     "submit_issue": {"ne": "विषय पठाउनुहोस्", "en": "Submit an issue"},
@@ -41,6 +40,22 @@ STRINGS = {
     "f_send": {"ne": "पठाउनुहोस्", "en": "Send"},
     "thanks": {"ne": "धन्यवाद। सम्पादकले तपाईंको सूचना हेर्नुहुनेछ।", "en": "Thank you. An editor will review your submission."},
     "required": {"ne": "विषय र विवरण आवश्यक छ।", "en": "Subject and details are required."},
+    "our_sources": {"ne": "हाम्रा स्रोत", "en": "Our sources"},
+    "sources_intro": {
+        "ne": "हामी यी माध्यमका शीर्षक र लिंक सङ्कलन गर्छौं। राजनीतिक झुकावको दायरा समेट्न यिनीहरू छानिएका हुन्, आकारका आधारमा होइन। पूरा समाचार पढ्न सधैं मूल माध्यममा जानुहोस्।",
+        "en": "We collect headlines and links from these outlets. They are chosen to cover a range of political leanings, not by size. Always read the full story on the original outlet.",
+    },
+    "language": {"ne": "भाषा", "en": "Language"},
+    "lang_ne": {"ne": "नेपाली", "en": "Nepali"},
+    "lang_en": {"ne": "अंग्रेजी", "en": "English"},
+    "rate_limited": {"ne": "धेरै पटक पठाइयो। एक घण्टापछि फेरि प्रयास गर्नुहोस्।", "en": "Too many submissions. Please try again in an hour."},
+    "never_pay": {"ne": "हामी समाचार छाप्न कहिल्यै पैसा लिँदैनौं।", "en": "We never take money for coverage."},
+    "contact": {"ne": "सम्पर्क", "en": "Contact"},
+    "not_found": {"ne": "यो पृष्ठ भेटिएन।", "en": "Page not found."},
+    "privacy_note": {
+        "ne": "तपाईंको IP ठेगाना हामी भण्डारण गर्दैनौं। सम्पर्क विवरण सम्पादकले मात्र देख्छन्।",
+        "en": "We do not store your IP address. Contact details are seen only by editors.",
+    },
     "no_corrections": {"ne": "अहिलेसम्म कुनै सच्याइ छैन।", "en": "No corrections yet."},
 }
 

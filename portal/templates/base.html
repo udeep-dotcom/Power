@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}{{ t('site_name') }}{% endblock %}</title>
+<title>{% block title %}{{ site_name }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ site_description }}{% endblock %}">
+<meta property="og:site_name" content="{{ site_name }}">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:url" content="{{ site.base_url }}{{ request.path }}{% if lang == 'en' %}?lang=en{% endif %}">
+<meta property="og:type" content="{% block og_type %}website{% endblock %}">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" hreflang="ne" href="{{ site.base_url }}{{ request.path }}">
+<link rel="alternate" hreflang="en" href="{{ site.base_url }}{{ request.path }}?lang=en">
 <style>
   :root { --ink:#1a1a1a; --muted:#5f6368; --line:#e3e3e3; --accent:#0b5cad; --warn:#9a3412; --bg:#fbfbf9; }
   * { box-sizing:border-box; }
@@ -38,24 +47,32 @@
   textarea { min-height: 120px; }
   button { margin-top:12px; padding:8px 16px; border:0; border-radius:6px; background:var(--accent); color:#fff; font:inherit; cursor:pointer; }
   button.secondary { background:#6b7280; }
-  pre.doc { white-space: pre-wrap; font-family: inherit; }
+  .doc h1 { font-size:1.6rem; } .doc h2 { font-size:1.2rem; margin-top:1.6em; } .doc blockquote { margin:0; padding:6px 12px; background:#fef3c7; }
+  .hp { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
+  h1 { font-size:1.6rem; line-height:1.35; }
   footer { color: var(--muted); font-size:.85rem; padding: 30px 16px; }
   @media (max-width: 600px) { .vs { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
 <header>
-  <a class="brand" href="{{ url_for('home', lang=lang) }}">{{ t('site_name') }}</a>
+  <a class="brand" href="{{ url_for('home', lang=lang) }}">{{ site_name }}</a>
   <p>{{ t('tagline') }}</p>
   <nav>
     <a href="{{ url_for('home', lang=lang) }}">{{ t('home') }}</a>
     <a href="{{ url_for('submit', lang=lang) }}">{{ t('submit_issue') }}</a>
     <a href="{{ url_for('standards', lang=lang) }}">{{ t('standards') }}</a>
+    <a href="{{ url_for('sources_page', lang=lang) }}">{{ t('our_sources') }}</a>
     <a href="{{ url_for('corrections', lang=lang) }}">{{ t('corrections') }}</a>
     <a href="{{ request.path }}?lang={{ other }}">{{ t('other_lang') }}</a>
   </nav>
 </header>
 <main>{% block content %}{% endblock %}</main>
-<footer>{{ t('site_name') }} · {{ t('standards') }}: <a href="{{ url_for('standards', lang=lang) }}">{{ url_for('standards') }}</a></footer>
+<footer>
+  <strong>{{ t('never_pay') }}</strong><br>
+  {{ site_name }} · <a href="{{ url_for('standards', lang=lang) }}">{{ t('standards') }}</a> ·
+  <a href="{{ url_for('corrections', lang=lang) }}">{{ t('corrections') }}</a> ·
+  {{ t('contact') }}: <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>
+</footer>
 </body>
 </html>

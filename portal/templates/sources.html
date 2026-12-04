@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ t('our_sources') }} · {{ site_name }}{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>{{ t('our_sources') }}</h1>
+  <p>{{ t('sources_intro') }}</p>
+  <table>
+    <tr><th></th><th>{{ t('language') }}</th></tr>
+    {% for s in source_list %}
+    <tr><td><strong>{{ s['name_ne'] if lang == 'ne' else s['name'] }}</strong><div class="meta">{{ s['about_' + lang] }}</div></td>
+        <td>{{ t('lang_' + s['lang']) }}</td></tr>
+    {% endfor %}
+  </table>
+</section>
+{% endblock %}
