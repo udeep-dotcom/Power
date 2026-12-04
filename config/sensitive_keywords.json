@@ -1,0 +1,5 @@
+{
+  "_note": "Any story whose headlines/excerpts contain one of these words is always sent to the editor, even if auto-publish is enabled. 'owner_interest' words also trigger the conflict-of-interest disclosure note.",
+  "sensitive": ["election", "निर्वाचन", "चुनाव", "killed", "मृत्यु", "मारिए", "rape", "बलात्कार", "riot", "दंगा", "caste", "जातीय", "communal", "साम्प्रदायिक", "corruption", "भ्रष्टाचार", "arrest", "पक्राउ", "protest", "आन्दोलन", "प्रदर्शन"],
+  "owner_interest": ["mining", "mine", "खानी", "quarry", "crusher", "क्रसर", "sand", "बालुवा", "gravel", "गिट्टी", "ढुंगा", "river extraction", "नदीजन्य", "Chure", "चुरे"]
+}

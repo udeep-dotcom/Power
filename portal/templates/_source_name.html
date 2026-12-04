@@ -1,0 +1,1 @@
+{%- macro source_name(sid) -%}{% set s = sources.get(sid) %}{% if s %}{{ s['name_ne'] if lang == 'ne' else s['name'] }}{% else %}{{ sid }}{% endif %}{%- endmacro -%}

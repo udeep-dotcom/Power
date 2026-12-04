@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h1>{{ t('submit_issue') }}</h1>
+  {% if done %}
+    <p>{{ t('thanks') }}</p>
+  {% else %}
+    <p>{{ t('submit_intro') }}</p>
+    {% if error %}<p class="disclosure">{{ t('required') }}</p>{% endif %}
+    <form method="post" action="{{ url_for('submit', lang=lang) }}">
+      <label>{{ t('f_name') }}<input type="text" name="name" maxlength="200" value="{{ form.name if form else '' }}"></label>
+      <label>{{ t('f_contact') }}<input type="text" name="contact" maxlength="200" value="{{ form.contact if form else '' }}"></label>
+      <label>{{ t('f_title') }} *<input type="text" name="title" maxlength="300" required value="{{ form.title if form else '' }}"></label>
+      <label>{{ t('f_body') }} *<textarea name="body" required>{{ form.body if form else '' }}</textarea></label>
+      <label>{{ t('f_evidence') }}<textarea name="evidence">{{ form.evidence if form else '' }}</textarea></label>
+      <button type="submit">{{ t('f_send') }}</button>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}

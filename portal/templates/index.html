@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_source_name.html" import source_name with context %}
+{% block content %}
+{% if not stories %}<p class="meta">{{ t('no_stories') }}</p>{% endif %}
+{% for s in stories %}
+  <article class="card">
+    <h2><a href="{{ url_for('story', story_id=s.row['id'], lang=lang) }}">{{ s.summary['headline_' + lang] }}</a></h2>
+    <div class="meta">{{ s.outlets|length }} {{ t('outlets_covered') }}:
+      {% for o in s.outlets %}{{ source_name(o) }}{% if not loop.last %}, {% endif %}{% endfor %}</div>
+    {% if s.summary.bullets %}<p>{{ s.summary.bullets[0]['text_' + lang] }}</p>{% endif %}
+    {% if s.clickbait %}
+      <div class="vs">
+        <div class="bad"><span class="meta">{{ t('original_headline') }} — {{ source_name(s.clickbait[0]['source_id']) }}</span><br>{{ s.clickbait[0]['title'] }}</div>
+        <div class="good"><span class="meta">{{ t('plain_headline') }}</span><br>{{ s.summary['headline_' + lang] }}</div>
+      </div>
+    {% endif %}
+  </article>
+{% endfor %}
+{% endblock %}

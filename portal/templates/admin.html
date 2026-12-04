@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "_source_name.html" import source_name with context %}
+{% block content %}
+<h1>Editor queue</h1>
+{% if not queue %}<p class="meta">Nothing waiting for review.</p>{% endif %}
+{% for s in queue %}
+<section class="card">
+  {% if s.row['sensitive'] %}<div class="disclosure"><strong>Sensitive:</strong> {{ s.row['sensitive_reason'] }}</div>{% endif %}
+  {% if s.row['owner_interest'] %}<div class="disclosure">Owner-interest story: the disclosure note will be shown. Check it is fair to all sides.</div>{% endif %}
+  <form method="post" action="{{ url_for('admin_story', story_id=s.row['id']) }}">
+    <label>Headline (Nepali)<input type="text" name="headline_ne" value="{{ s.summary.headline_ne or '' }}"></label>
+    <label>Headline (English)<input type="text" name="headline_en" value="{{ s.summary.headline_en or '' }}"></label>
+    <ul class="bullets">
+    {% for b in s.summary.bullets or [] %}
+      <li><span class="pill {{ b.type }}">{{ b.type }}</span>{{ b.text_en }}<br>{{ b.text_ne }}
+        <span class="meta">[{{ b.sources|join(', ') }}]</span></li>
+    {% endfor %}
+    </ul>
+    {% if s.summary.disagreements %}<p><strong>Disagreements:</strong></p><ul>{% for d in s.summary.disagreements %}<li>{{ d.text_en }}</li>{% endfor %}</ul>{% endif %}
+    <table>
+      {% for a in s.articles %}<tr><td>{{ source_name(a['source_id']) }}</td><td><a href="{{ a['url'] }}" target="_blank" rel="noopener">{{ a['title'] }}</a><div class="meta">{{ a['excerpt'] }}</div></td></tr>{% endfor %}
+    </table>
+    <p class="meta">Check every bullet against the original articles before publishing.</p>
+    <button name="action" value="publish">Publish</button>
+    <button name="action" value="reject" class="secondary">Reject</button>
+  </form>
+</section>
+{% endfor %}
+
+<h2>Reader submissions</h2>
+{% if not subs %}<p class="meta">No new submissions.</p>{% endif %}
+{% for sub in subs %}
+<section class="card">
+  <strong>{{ sub['title'] }}</strong> <span class="meta">({{ sub['lang'] }}, {{ sub['created_at'] }})</span>
+  <p>{{ sub['body'] }}</p>
+  <p class="meta">Evidence: {{ sub['evidence'] or '—' }}<br>From: {{ sub['name'] or 'anonymous' }} · {{ sub['contact'] or 'no contact' }}</p>
+  <form method="post" action="{{ url_for('admin_submission', sub_id=sub['id']) }}">
+    <button name="status" value="investigating">Investigate</button>
+    <button name="status" value="dismissed" class="secondary">Dismiss</button>
+  </form>
+</section>
+{% endfor %}
+
+<h2>Published — add a correction</h2>
+{% for s in published %}
+<section class="card">
+  <strong>#{{ s.row['id'] }} {{ s.summary.headline_en }}</strong>
+  <form method="post" action="{{ url_for('admin_story', story_id=s.row['id']) }}">
+    <input type="text" name="correction" placeholder="What was wrong and what was changed">
+    <button name="action" value="correct">Add correction</button>
+  </form>
+</section>
+{% endfor %}
+{% endblock %}
