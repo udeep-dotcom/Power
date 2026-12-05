@@ -125,3 +125,20 @@ def test_sources_page(client):
 
 def test_nepal_time_shown(client):
     assert "NPT" in client.get("/story/1").get_data(as_text=True)
+
+
+def test_editor_can_edit_and_remove_points(client):
+    token = csrf_token(client)
+    client.post("/admin/story/2", data={"action": "unpublish", "csrf": token}, headers=auth())
+    page = client.get("/admin", headers=auth()).get_data(as_text=True)
+    assert 'name="bullet_0_en"' in page
+    r = client.post("/admin/story/2", headers=auth(), data={
+        "action": "publish", "csrf": token,
+        "bullet_0_ne": "सम्पादित बुँदा", "bullet_0_en": "Edited point",
+        "bullet_1_ne": "", "bullet_1_en": "",
+    })
+    assert r.status_code == 302
+    story = client.get("/story/2?lang=en").get_data(as_text=True)
+    assert "Edited point" in story
+    assert "The new rules make an environmental study mandatory" not in story  # removed
+    assert "According to crusher operators" in story  # untouched point kept

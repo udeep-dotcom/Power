@@ -10,12 +10,14 @@
   <form method="post" action="{{ url_for('admin_story', story_id=s.row['id']) }}"><input type="hidden" name="csrf" value="{{ csrf }}">
     <label>Headline (Nepali)<input type="text" name="headline_ne" value="{{ s.summary.headline_ne or '' }}"></label>
     <label>Headline (English)<input type="text" name="headline_en" value="{{ s.summary.headline_en or '' }}"></label>
-    <ul class="bullets">
+    <p class="meta">Summary points: edit the wording if needed. Clear both boxes to remove a point.</p>
     {% for b in s.summary.bullets or [] %}
-      <li><span class="pill {{ b.type }}">{{ b.type }}</span>{{ b.text_en }}<br>{{ b.text_ne }}
-        <span class="meta">[{{ b.sources|join(', ') }}]</span></li>
+      <div class="edit-point">
+        <span class="pill {{ b.type }}">{{ b.type }}</span><span class="meta">Sources: {{ b.sources|join(', ') }}</span>
+        <label>Nepali<textarea name="bullet_{{ loop.index0 }}_ne" rows="2">{{ b.text_ne }}</textarea></label>
+        <label>English<textarea name="bullet_{{ loop.index0 }}_en" rows="2">{{ b.text_en }}</textarea></label>
+      </div>
     {% endfor %}
-    </ul>
     {% if s.summary.disagreements %}<p><strong>Disagreements:</strong></p><ul>{% for d in s.summary.disagreements %}<li>{{ d.text_en }}</li>{% endfor %}</ul>{% endif %}
     <table>
       {% for a in s.articles %}<tr><td>{{ source_name(a['source_id']) }}</td><td><a href="{{ a['url'] }}" target="_blank" rel="noopener">{{ a['title'] }}</a><div class="meta">{{ a['excerpt'] }}</div></td></tr>{% endfor %}

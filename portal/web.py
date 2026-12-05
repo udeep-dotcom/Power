@@ -249,6 +249,19 @@ def create_app(db_path: str | None = None) -> Flask:
         for key in ("headline_ne", "headline_en"):
             if request.form.get(key):
                 summary[key] = request.form[key].strip()
+        # Editor edits to summary points. An emptied point (both languages blank) is removed.
+        if action == "publish" and summary.get("bullets"):
+            edited = []
+            for i, bullet in enumerate(summary["bullets"]):
+                ne = request.form.get(f"bullet_{i}_ne")
+                en = request.form.get(f"bullet_{i}_en")
+                if ne is None and en is None:
+                    edited.append(bullet)
+                    continue
+                ne, en = (ne or "").strip()[:MAX_FIELD], (en or "").strip()[:MAX_FIELD]
+                if ne or en:
+                    edited.append({**bullet, "text_ne": ne, "text_en": en})
+            summary["bullets"] = edited
         if action == "publish":
             if not summary.get("headline_ne") or not summary.get("headline_en") or not summary.get("bullets"):
                 return Response("Both headlines and a summary are required before publishing.", 400)
